@@ -8,7 +8,7 @@ class MathsQuiz:
         self.root.title("Maths Quiz")
         self.root.geometry("460x420")
         self.root.resizable(0, 0)
-        self.root.config(bg="#234567")
+        self.root.config(bg="#2f3640")
 
         self.difficulty = 1
         self.score = 0 
@@ -20,27 +20,24 @@ class MathsQuiz:
         self.correct_answer = 0
 
         # Top Banner Shared Across All of The Frames
-        header = Frame(self.root, bg="#22263d",  height=60)
+        header = Frame(self.root, bg="#1e272e",  height=60)
         header.pack(fill=X)
         Label(
             header,
             text="Arithmetics Maths Quiz",
-            font=("Roboto", 16, "bold"
+            font=("Segoe UI", 16, "bold"
                   ),
-            bg="#22263d",
+            bg="#1e272e",
             fg="#FFFFFF",
         ).pack(pady=15)
 
         # Container Holding Stacked Frames
-        self.container = Frame(self.root, bg="#234567")
+        self.container = Frame(self.root, bg="#2f3640")
         self.container.pack(fill=BOTH, expand=True)
 
-        self.menu_frame = Frame(self.container, bg="#234567")
-        self.quiz_frame = Frame(self.container, bg="#234567")
-        self.results_frame = Frame(self.container, bg="#234567")
-
-        for frame in (self.menu_frame, self.quiz_frame, self.results_frame):
-            frame.place(x=0, y=0, width=460, height=360)
+        self.menu_frame = Frame(self.container, bg="#2f3640")
+        self.quiz_frame = Frame(self.container, bg="#2f3640")
+        self.results_frame = Frame(self.container, bg="#2f3640")
 
         self.setup_menu_frame()
         self.setup_quiz_frame()
@@ -53,48 +50,32 @@ class MathsQuiz:
         Label(
             self.menu_frame,
             text="DIFFICULTY LEVEL",
-            font=("Roboto", 18, "bold"),
-            bg="#234567",
+            font=("Segoe UI", 18, "bold"),
+            bg="#2f3640",
             fg="#FFFFFF",
         ).pack(pady=(35, 10))
 
         Label(
             self.menu_frame,
             text="Select a level to start your 10-question quiz!",
-            font=("Roboto", 11),
-            bg="#234567",
+            font=("Segoe UI", 11),
+            bg="#2f3640",
             fg="#d9e2ec",
         ).pack(pady=(0, 25))
 
-        levels = [
-            ("1. Easy (Single Digit)", 1),
-            ("2. Moderate (Double Digit)", 2),
-            ("3. Advanced (4-Digit)", 3),
-        ]
-
-        for label_text, level_val in levels:
-            Button(
-                self.menu_frame,
-                text=label_text,
-                font=("Roboto", 12, "bold"),
-                bg="#22263d",
-                fg="#FFFFFF",
-                activebackground="#334e68",
-                activeforeground="#FFFFFF",
-                width=26,
-                height=2,
-                command=lambda lvl=level_val: self.start_quiz(lvl),
-            ).pack(pady=8)
+        Button(self.menu_frame, text="1. Easy (Single Digit)", font=("Segoe UI", 12, "bold"), bg="#1e272e", fg="white", width=26, height=2, command=lambda: self.start_quiz(1)).pack(pady=8)
+        Button(self.menu_frame, text="2. Moderate (Double Digit)", font=("Segoe UI", 12, "bold"), bg="#1e272e", fg="white", width=26, height=2, command=lambda: self.start_quiz(2)).pack(pady=8)
+        Button(self.menu_frame, text="3. Advanced (4-Digit)", font=("Segoe UI", 12, "bold"), bg="#1e272e", fg="white", width=26, height=2, command=lambda: self.start_quiz(3)).pack(pady=8)
 
     def setup_quiz_frame(self):
-        status_bar = Frame(self.quiz_frame, bg="#22263d")
+        status_bar = Frame(self.quiz_frame, bg="#1e272e")
         status_bar.pack(fill=X, pady=(0, 20))
 
         self.progress_label = Label(
             status_bar,
             text="Question 1 / 10",
-            font=("Roboto", 11, "bold"),
-            bg="#22263d",
+            font=("Segoe UI", 11, "bold"),
+            bg="#1e272e",
             fg="#FFFFFF",
         )
         self.progress_label.pack(side=LEFT, padx=20, pady=8)
@@ -102,8 +83,8 @@ class MathsQuiz:
         self.score_label = Label(
             status_bar,
             text="Score: 0",
-            font=("Roboto", 11, "bold"),
-            bg="#22263d",
+            font=("Segoe UI", 11, "bold"),
+            bg="#1e272e",
             fg="#ffd166",
         )
         self.score_label.pack(side=RIGHT, padx=20, pady=8)
@@ -111,8 +92,8 @@ class MathsQuiz:
         self.attempt_label = Label(
             self.quiz_frame,
             text="Attempt 1 of 2 (10 pts)",
-            font=("Roboto", 10),
-            bg="#234567",
+            font=("Segoe UI", 10),
+            bg="#2f3640",
             fg="#d9e2ec",
         )
         self.attempt_label.pack(pady=(5, 10))
@@ -122,8 +103,8 @@ class MathsQuiz:
         self.problem_label = Label(
             self.quiz_frame,
             text="",
-            font=("Roboto", 26, "bold"),
-            bg="#234567",
+            font=("Segoe UI", 26, "bold"),
+            bg="#2f3640",
             fg="#FFFFFF",
         )
         self.problem_label.pack(pady=15)
@@ -132,7 +113,7 @@ class MathsQuiz:
         # Answer Input Box
         self.answer_entry = Entry(
             self.quiz_frame,
-            font=("Roboto", 16),
+            font=("Segoe UI", 16),
             justify="center",
             width=14,
         )
@@ -142,8 +123,8 @@ class MathsQuiz:
         self.submit_btn = Button(
             self.quiz_frame,
             text="Submit Answer",
-            font=("Roboto", 12, "bold"),
-            bg="#22263d",
+            font=("Segoe UI", 12, "bold"),
+            bg="#1e272e",
             fg="#FFFFFF",
             width=18,
             height=2,
@@ -151,29 +132,20 @@ class MathsQuiz:
         )
         self.submit_btn.pack(pady=15)
 
-        self.feedback_label = Label(
-            self.quiz_frame,
-            text="",
-            font=("Roboto", 11, "bold"),
-            bg="#234567",
-            fg="#ffd166",
-        )
-        self.feedback_label.pack(pady=5)
-
     def setup_results_frame(self):
         Label(
             self.results_frame,
             text="Quiz Complete!",
-            font=("Roboto", 20, "bold"),
-            bg="#234567",
+            font=("Segoe UI", 20, "bold"),
+            bg="#2f3640",
             fg="#FFFFFF",
         ).pack(pady=(35, 15))
 
         self.final_score_label = Label(
             self.results_frame,
             text="",
-            font=("Roboto", 16, "bold"),
-            bg="#234567",
+            font=("Segoe UI", 16, "bold"),
+            bg="#2f3640",
             fg="#ffd166",
         )
         self.final_score_label.pack(pady=10)
@@ -181,8 +153,8 @@ class MathsQuiz:
         self.rank_label = Label(
             self.results_frame,
             text="",
-            font=("Roboto", 15, "bold"),
-            bg="#234567",
+            font=("Segoe UI", 15, "bold"),
+            bg="#2f3640",
             fg="#FFFFFF",
         )
         self.rank_label.pack(pady=(5, 30))
@@ -190,8 +162,8 @@ class MathsQuiz:
         Button(
             self.results_frame,
             text="Play Again",
-            font=("Roboto", 12, "bold"),
-            bg="#22263d",
+            font=("Segoe UI", 12, "bold"),
+            bg="#1e272e",
             fg="#FFFFFF",
             width=20,
             height=2,
@@ -201,8 +173,8 @@ class MathsQuiz:
         Button(
             self.results_frame,
             text="Exit",
-            font=("Roboto", 11),
-            bg="#334e68",
+            font=("Segoe UI", 11),
+            bg="#353b48",
             fg="#FFFFFF",
             width=20,
             command=self.root.destroy,
@@ -214,7 +186,9 @@ class MathsQuiz:
         self.score = 0
         self.question_num = 0
         self.attempt = 1
-        self.menu_frame.tkraise()
+        self.quiz_frame.pack_forget()
+        self.results_frame.pack_forget()
+        self.menu_frame.pack(fill=BOTH, expand=True)
 
     def randomInt(self, difficulty):
         # Generate Minimum and Maximum Bounds 
@@ -233,7 +207,8 @@ class MathsQuiz:
         self.difficulty = level
         self.score = 0
         self.question_num = 0
-        self.quiz_frame.tkraise()
+        self.menu_frame.pack_forget()
+        self.quiz_frame.pack(fill=BOTH, expand=True)
         self.next_question()
 
     def next_question(self):
@@ -252,7 +227,6 @@ class MathsQuiz:
         else:
             self.correct_answer = self.num1 - self.num2
 
-        self.feedback_label.config(text="")
         self.displayProblem()
 
     def displayProblem(self):
@@ -323,15 +297,9 @@ class MathsQuiz:
 
         self.final_score_label.config(text=f"Final Score: {self.score} / 100")
         self.rank_label.config(text=f"Grade Rank: {grade}")
+        self.quiz_frame.pack_forget()
         self.results_frame.tkraise()
 
-        # Prompt User to Play Again 
-        play_again = messagebox.askyesno(
-            "Quiz Finished",
-            f"You scored {self.score}/100 (Grade: {grade}).\nWould you like to play again?",
-        )
-        if play_again:
-            self.displayMenu()
 
 
 if __name__ == "__main__":
