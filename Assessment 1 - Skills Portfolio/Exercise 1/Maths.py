@@ -298,7 +298,7 @@ class MathsQuiz:
         self.final_score_label.config(text=f"Final Score: {self.score} / 100")
         self.rank_label.config(text=f"Grade Rank: {grade}")
         self.quiz_frame.pack_forget()
-        self.results_frame.tkraise()
+        self.results_frame.pack(fill=BOTH, expand=True)
 
 
 

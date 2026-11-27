@@ -10,7 +10,7 @@ class AlexaJokeApp:
         self.root.title("Alexa - Joke Assistant")
         self.root.geometry("520x420")
         self.root.resizable(0, 0)
-        self.root.config(bg="#234567")
+        self.root.config(bg="#3c6382")
 
         base_dir = os.path.dirname(os.path.abspath(__file__))
         self.file_path = os.path.join(base_dir, "randomJokes.txt")
@@ -20,31 +20,27 @@ class AlexaJokeApp:
         self.current_joke = None
 
         # Top header bar
-        header = Frame(self.root, bg="#22263d", height=60)
+        header = Frame(self.root, bg="#0c2461", height=60)
         header.pack(fill=X)
         Label(
             header,
             text="Alexa Joke Assistant",
-            font=("Roboto", 16, "bold"),
-            bg="#22263d",
+            font=("Verdana", 16, "bold"),
+            bg="#0c2461",
             fg="#FFFFFF",
         ).pack(pady=15)
 
-        self.container = Frame(self.root, bg="#234567")
+        self.container = Frame(self.root, bg="#3c6382")
         self.container.pack(fill=BOTH, expand=True)
 
-        self.welcome_frame = Frame(self.container, bg="#234567")
-        self.joke_frame = Frame(self.container, bg="#234567")
-
-        for frame in (self.welcome_frame, self.joke_frame):
-            frame.place(x=0, y=0, width=520, height=360)
+        self.welcome_frame = Frame(self.container, bg="#3c6382")
+        self.joke_frame = Frame(self.container, bg="#3c6382")
 
         self.load_jokes()
         self.setup_welcome_frame()
         self.setup_joke_frame()
 
-        # Welcome Frame 
-        self.welcome_frame.tkraise()
+        self.welcome_frame.pack(fill=BOTH, expand=True)
 
     def load_jokes(self):
         # randomJokes.txt 
@@ -72,16 +68,16 @@ class AlexaJokeApp:
         Label(
             self.welcome_frame,
             text="Ready for a Laugh?",
-            font=("Roboto", 20, "bold"),
-            bg="#234567",
+            font=("Verdana", 20, "bold"),
+            bg="#3c6382",
             fg="#FFFFFF",
         ).pack(pady=(45, 15))
 
         Label(
             self.welcome_frame,
             text=f"Loaded {len(self.jokes)} jokes from the dataset.\nClick below to wake up Alexa and hear a joke!",
-            font=("Roboto", 11),
-            bg="#234567",
+            font=("Verdana", 11),
+            bg="#3c6382",
             fg="#d9e2ec",
             justify="center",
         ).pack(pady=(0, 35))
@@ -89,10 +85,10 @@ class AlexaJokeApp:
         Button(
             self.welcome_frame,
             text="Alexa tell me a joke",
-            font=("Roboto", 13, "bold"),
-            bg="#22263d",
+            font=("Verdana", 13, "bold"),
+            bg="#0c2461",
             fg="#FFFFFF",
-            activebackground="#334e68",
+            activebackground="#4a69bd",
             activeforeground="#FFFFFF",
             width=24,
             height=2,
@@ -102,8 +98,8 @@ class AlexaJokeApp:
         Button(
             self.welcome_frame,
             text="Instructions",
-            font=("Roboto", 10),
-            bg="#334e68",
+            font=("Verdana", 10),
+            bg="#4a69bd",
             fg="#FFFFFF",
             width=16,
             command=self.show_instructions,
@@ -111,12 +107,12 @@ class AlexaJokeApp:
 
     def setup_joke_frame(self):
         card = Frame(self.joke_frame, bg="#FFFFFF", bd=2, relief=GROOVE)
-        card.place(x=30, y=25, width=460, height=205)
+        card.pack(fill=BOTH, expand=True, padx=30, pady=(25,15))
 
         self.counter_label = Label(
             card,
             text="Joke 0 / 0",
-            font=("Roboto", 9, "bold"),
+            font=("Verdana", 9, "bold"),
             bg="#FFFFFF",
             fg="#627d98",
         )
@@ -125,9 +121,9 @@ class AlexaJokeApp:
         self.setup_label = Label(
             card,
             text="",
-            font=("Roboto", 14, "bold"),
+            font=("Verdana", 14, "bold"),
             bg="#FFFFFF",
-            fg="#22263d",
+            fg="#0c2461",
             wraplength=420,
             justify="center",
         )
@@ -136,7 +132,7 @@ class AlexaJokeApp:
         self.punchline_label = Label(
             card,
             text="",
-            font=("Roboto", 13, "italic"),
+            font=("Verdana", 13, "italic"),
             bg="#FFFFFF",
             fg="#102a43",
             wraplength=420,
@@ -145,14 +141,14 @@ class AlexaJokeApp:
         self.punchline_label.pack(pady=(5, 15), padx=15)
 
         # Control buttons
-        btn_frame = Frame(self.joke_frame, bg="#234567")
-        btn_frame.place(x=30, y=250, width=460, height=90)
+        btn_frame = Frame(self.joke_frame, bg="#3c6382")
+        btn_frame.pack(pady=(0, 25))
 
         self.punchline_btn = Button(
             btn_frame,
             text="Show Punchline",
-            font=("Roboto", 11, "bold"),
-            bg="#22263d",
+            font=("Verdana", 11, "bold"),
+            bg="#0c2461",
             fg="#FFFFFF",
             width=16,
             height=2,
@@ -163,8 +159,8 @@ class AlexaJokeApp:
         self.next_btn = Button(
             btn_frame,
             text="Next joke",
-            font=("Roboto", 11, "bold"),
-            bg="#334e68",
+            font=("Verdana", 11, "bold"),
+            bg="#4a69bd",
             fg="#FFFFFF",
             width=14,
             height=2,
@@ -175,7 +171,7 @@ class AlexaJokeApp:
         self.quit_btn = Button(
             btn_frame,
             text="Quit",
-            font=("Roboto", 11, "bold"),
+            font=("Verdana", 11, "bold"),
             bg="#8d2b2b",
             fg="#FFFFFF",
             width=10,
@@ -195,7 +191,8 @@ class AlexaJokeApp:
     def start_jokes(self):
         if not self.jokes:
             return
-        self.joke_frame.tkraise()
+        self.welcome_frame.pack_forget()
+        self.joke_frame.pack(fill=BOTH, expand=True)
         self.tell_joke()
 
     def tell_joke(self):
