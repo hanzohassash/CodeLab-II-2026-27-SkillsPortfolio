@@ -1,5 +1,6 @@
 from tkinter import *
 from tkinter import messagebox 
+import random
 
 class MathsQuiz:
     def __init__(self, root):
