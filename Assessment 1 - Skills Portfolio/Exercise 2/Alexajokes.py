@@ -1,6 +1,5 @@
 from tkinter import *
 from tkinter import messagebox
-import random
 import os
 
 
@@ -76,7 +75,7 @@ class AlexaJokeApp:
         Label(
             self.welcome_frame,
             text=f"Loaded {len(self.jokes)} jokes from the dataset.\nClick below to wake up Alexa and hear a joke!",
-            font=("Verdana", 11),
+            font=("Verdana", 12),
             bg="#3c6382",
             fg="#d9e2ec",
             justify="center",
@@ -147,7 +146,7 @@ class AlexaJokeApp:
         self.punchline_btn = Button(
             btn_frame,
             text="Show Punchline",
-            font=("Verdana", 11, "bold"),
+            font=("Verdana", 12, "bold"),
             bg="#0c2461",
             fg="#FFFFFF",
             width=16,
@@ -159,7 +158,7 @@ class AlexaJokeApp:
         self.next_btn = Button(
             btn_frame,
             text="Next joke",
-            font=("Verdana", 11, "bold"),
+            font=("Verdana", 12, "bold"),
             bg="#4a69bd",
             fg="#FFFFFF",
             width=14,
@@ -171,7 +170,7 @@ class AlexaJokeApp:
         self.quit_btn = Button(
             btn_frame,
             text="Quit",
-            font=("Verdana", 11, "bold"),
+            font=("Verdana", 12, "bold"),
             bg="#8d2b2b",
             fg="#FFFFFF",
             width=10,
@@ -223,6 +222,7 @@ class AlexaJokeApp:
 
 
 if __name__ == "__main__":
+
     root = Tk()
     app = AlexaJokeApp(root)
     root.mainloop()
