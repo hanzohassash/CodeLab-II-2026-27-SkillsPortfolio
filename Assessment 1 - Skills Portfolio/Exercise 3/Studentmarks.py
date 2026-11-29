@@ -165,14 +165,29 @@ class StudentManagerApp:
             fg="#ffd166",
         ).pack(pady=(15, 10))
 
-        Button(sidebar, text="1. View All Records", font=("Arial", 10, "bold"), bg="#34495e", fg="white", anchor=W, width=22, pady=6, command=self.view_all_records).pack(pady=4, padx=10)
-        Button(sidebar, text="2. Individual Record", font=("Arial", 10, "bold"), bg="#34495e", fg="white", anchor=W, width=22, pady=6, command=self.view_individual_dialog).pack(pady=4, padx=10)
-        Button(sidebar, text="3. Highest Total Score", font=("Arial", 10, "bold"), bg="#34495e", fg="white", anchor=W, width=22, pady=6, command=self.show_highest_score).pack(pady=4, padx=10)
-        Button(sidebar, text="4. Lowest Total Score", font=("Arial", 10, "bold"), bg="#34495e", fg="white", anchor=W, width=22, pady=6, command=self.show_lowest_score).pack(pady=4, padx=10)
-        Button(sidebar, text="5. Sort Records", font=("Arial", 10, "bold"), bg="#34495e", fg="white", anchor=W, width=22, pady=6, command=self.sort_records_dialog).pack(pady=4, padx=10)
-        Button(sidebar, text="6. Add Student", font=("Arial", 10, "bold"), bg="#34495e", fg="white", anchor=W, width=22, pady=6, command=self.add_student_dialog).pack(pady=4, padx=10)
-        Button(sidebar, text="7. Delete Student", font=("Arial", 10, "bold"), bg="#34495e", fg="white", anchor=W, width=22, pady=6, command=self.delete_student_dialog).pack(pady=4, padx=10)
-        Button(sidebar, text="8. Update Student", font=("Arial", 10, "bold"), bg="#34495e", fg="white", anchor=W, width=22, pady=6, command=self.update_student_dialog).pack(pady=4, padx=10)
+        menu_items = [
+            ("1. View All Records", self.view_all_records),
+            ("2. Individual Record", self.view_individual_dialog),
+            ("3. Highest Total Score", self.show_highest_score),
+            ("4. Lowest Total Score", self.show_lowest_score),
+            ("5. Sort Records", self.sort_records_dialog),
+            ("6. Add Student", self.add_student_dialog),
+            ("7. Delete Student", self.delete_student_dialog),
+            ("8. Update Student", self.update_student_dialog),
+        ]
+
+        for label, cmd in menu_items:
+            Button(
+                sidebar,
+                text=label
+                font=("Arial", 10, "bold"),
+                bg="#34495e",
+                fg="white",
+                anchor=W,
+                width=22,
+                pady=6,
+                command=cmd
+            ).pack(pady=4, padx=10)
 
         content = Frame(self.main_frame, bg="#2c3e50")
         content.pack(side=RIGHT, fill=BOTH, expand=True, padx=15, pady=15)
